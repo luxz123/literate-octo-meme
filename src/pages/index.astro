@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Programs from '../components/Programs.astro';
+import News from '../components/News.astro';
+import Location from '../components/Location.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="SMK Ma'arif NU 01 Limpung — Sekolah Keren Kabupaten Batang"
+  description="SMK Ma'arif NU 01 Limpung adalah sekolah menengah kejuruan terbaik di Kabupaten Batang, Jawa Tengah. Tiga program keahlian: Akuntansi, Teknik Komputer & Jaringan, dan Bisnis Pemasaran."
+>
+  <Navbar />
+  <main>
+    <Hero />
+    <About />
+    <Programs />
+    <News />
+    <Location />
+    <Contact />
+  </main>
+  <Footer />
+</Layout>

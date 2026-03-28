@@ -1,0 +1,90 @@
+---
+const articles = [
+  {
+    category: 'Prestasi',
+    date: '25 Maret 2026',
+    title: 'Tim Futsal SMK Ma\'arif NU 01 Limpung Raih Juara 3 ICON Cup 2026',
+    excerpt:
+      'Tim futsal sekolah berhasil menorehkan prestasi membanggakan dengan meraih Juara 3 dalam ajang ICON Cup 2026 yang diselenggarakan selama dua hari berturut-turut.',
+    img: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=75&auto=format&fit=crop',
+  },
+  {
+    category: 'Kegiatan',
+    date: '18 Maret 2026',
+    title: 'Cek Kesehatan Gratis untuk Seluruh Siswa Kelas XI',
+    excerpt:
+      'Sekolah menyelenggarakan kegiatan CKG (Cek Kesehatan Gratis) bagi seluruh peserta didik kelas XI dari semua program keahlian, bekerja sama dengan tenaga kesehatan setempat.',
+    img: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=75&auto=format&fit=crop',
+  },
+  {
+    category: 'Kegiatan',
+    date: '23 Januari 2026',
+    title: 'Peringatan Isra Mi\'raj di Lingkungan Sekolah',
+    excerpt:
+      'SMK Ma\'arif NU 01 Limpung menyelenggarakan kegiatan Peringatan Isra Mi\'raj Nabi Muhammad SAW sebagai bagian dari pembinaan nilai spiritual dan keagamaan civitas sekolah.',
+    img: 'https://images.unsplash.com/photo-1545126547-97fba26e4cd6?w=600&q=75&auto=format&fit=crop',
+  },
+];
+---
+
+<section id="kegiatan" class="py-28 lg:py-36 bg-cream">
+  <div class="max-w-8xl mx-auto px-6 lg:px-10">
+
+    <!-- Header -->
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-14">
+      <div>
+        <div class="flex items-center gap-3 mb-6 reveal">
+          <div class="gold-line"></div>
+          <span class="section-label">Berita & Kegiatan</span>
+        </div>
+        <h2 class="font-display text-4xl lg:text-5xl text-ink font-semibold leading-tight tracking-tight reveal reveal-delay-1">
+          Kabar Terkini<br />
+          dari Sekolah
+        </h2>
+      </div>
+      <a
+        href="#"
+        class="self-start lg:self-end inline-flex items-center gap-2 font-body text-sm font-medium text-ink/60 hover:text-ink border-b border-ink/20 hover:border-ink pb-0.5 transition-colors duration-200 reveal reveal-delay-2"
+      >
+        Semua Berita
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Articles Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {articles.map((a, i) => (
+        <article class={`news-card bg-white overflow-hidden reveal reveal-delay-${i+1}`}>
+          <!-- Image -->
+          <div class="overflow-hidden h-52">
+            <img
+              src={a.img}
+              alt={a.title}
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- Content -->
+          <div class="p-6 lg:p-7">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="font-mono text-[10px] tracking-widest text-gold font-medium uppercase">{a.category}</span>
+              <span class="w-1 h-1 rounded-full bg-ink/15"></span>
+              <span class="font-mono text-[10px] tracking-wide text-ink/40">{a.date}</span>
+            </div>
+            <h3 class="font-display text-lg font-medium text-ink leading-snug mb-3 line-clamp-2">{a.title}</h3>
+            <p class="font-body text-sm text-ink/55 leading-relaxed line-clamp-3 mb-5">{a.excerpt}</p>
+            <a href="#" class="inline-flex items-center gap-1.5 font-body text-xs font-medium text-gold hover:text-gold-dark transition-colors">
+              Baca Selengkapnya
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

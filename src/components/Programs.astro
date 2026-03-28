@@ -1,0 +1,133 @@
+---
+const programs = [
+  {
+    code: 'AKL',
+    name: 'Akuntansi dan Keuangan Lembaga',
+    short: 'Akuntansi',
+    description:
+      'Mempelajari ilmu akuntansi mulai dari dasar hingga konsentrasi keahlian. Lulusan program ini siap bekerja di perusahaan, instansi pemerintah, maupun berwirausaha di bidang keuangan.',
+    highlights: [
+      'Praktik akuntansi manual dan digital',
+      'Bank Mini sebagai media simulasi',
+      'Magang di perusahaan dan instansi terkait',
+      'Uji Kompetensi Kejuruan (UKK)',
+    ],
+    bg: 'bg-navy',
+    accent: 'text-gold',
+    num: '01',
+  },
+  {
+    code: 'TKJ',
+    name: 'Teknik Komputer dan Jaringan',
+    short: 'Informatika',
+    description:
+      'Program keahlian di bidang teknologi informasi, jaringan komputer, dan infrastruktur IT. Lulusan siap bekerja sebagai teknisi jaringan, administrator sistem, atau mengembangkan karier di industri digital.',
+    highlights: [
+      'Laboratorium komputer modern',
+      'Praktik instalasi dan konfigurasi jaringan',
+      'Sertifikasi kompetensi industri',
+      'Peluang karier di industri IT nasional',
+    ],
+    bg: 'bg-white',
+    accent: 'text-navy',
+    num: '02',
+  },
+  {
+    code: 'BDP',
+    name: 'Bisnis Daring dan Pemasaran',
+    short: 'Pemasaran',
+    description:
+      'Mempelajari prinsip ekonomi, strategi pemasaran produk dan layanan jasa, serta bisnis berbasis digital. Program ini menyiapkan wirausahawan dan tenaga pemasaran yang adaptif terhadap era digital.',
+    highlights: [
+      'Praktik pemasaran produk nyata',
+      'Manajemen bisnis online dan media sosial',
+      'Kewirausahaan berbasis digital',
+      'Kerja sama dengan DUDI setempat',
+    ],
+    bg: 'bg-cream-dark',
+    accent: 'text-navy',
+    num: '03',
+  },
+];
+---
+
+<section id="program" class="py-28 lg:py-36 bg-navy-dark noise-overlay relative">
+
+  <!-- Section Header -->
+  <div class="relative z-10 max-w-8xl mx-auto px-6 lg:px-10 mb-16">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+      <div>
+        <div class="flex items-center gap-3 mb-6 reveal">
+          <div class="gold-line"></div>
+          <span class="section-label text-gold-light">Program Keahlian</span>
+        </div>
+        <h2 class="font-display text-4xl lg:text-5xl text-white font-semibold leading-tight tracking-tight reveal reveal-delay-1">
+          Pilih Jalur<br />
+          Keahlianmu
+        </h2>
+      </div>
+      <p class="font-body text-white/50 text-base max-w-sm leading-relaxed reveal reveal-delay-2 lg:text-right">
+        Tiga program keahlian yang dirancang untuk mempersiapkan
+        lulusan yang kompeten dan siap bersaing di dunia kerja.
+      </p>
+    </div>
+  </div>
+
+  <!-- Program Cards -->
+  <div class="relative z-10 max-w-8xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      {programs.map((p, i) => (
+        <div class={`program-card ${p.bg} p-8 lg:p-10 rounded-sm reveal reveal-delay-${i+1}`}>
+          <div class="card-overlay rounded-sm"></div>
+
+          <!-- Number + Code -->
+          <div class="flex items-start justify-between mb-8">
+            <span class={`font-mono text-xs ${p.accent === 'text-gold' ? 'text-gold' : 'text-gold'} tracking-widest`}>
+              {p.num}
+            </span>
+            <span class={`font-mono text-xs font-medium ${p.accent === 'text-gold' ? 'text-white/30' : 'text-ink/30'} tracking-widest`}>
+              {p.code}
+            </span>
+          </div>
+
+          <!-- Title -->
+          <h3 class={`font-display text-2xl font-semibold leading-snug mb-4 ${p.accent === 'text-gold' ? 'text-white' : 'text-ink'}`}>
+            {p.name}
+          </h3>
+
+          <!-- Divider -->
+          <div class={`w-8 h-0.5 mb-5 ${p.accent === 'text-gold' ? 'bg-gold' : 'bg-gold'}`}></div>
+
+          <!-- Description -->
+          <p class={`font-body text-sm leading-relaxed mb-8 ${p.accent === 'text-gold' ? 'text-white/55' : 'text-ink/60'}`}>
+            {p.description}
+          </p>
+
+          <!-- Highlights -->
+          <ul class="space-y-2.5">
+            {p.highlights.map((h) => (
+              <li class={`flex items-start gap-2.5 font-body text-xs ${p.accent === 'text-gold' ? 'text-white/50' : 'text-ink/55'}`}>
+                <span class="mt-1.5 w-1 h-1 rounded-full bg-gold flex-shrink-0"></span>
+                {h}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <!-- Facilities note -->
+    <div class="mt-12 pt-10 border-t border-white/10 flex flex-col md:flex-row gap-8 md:items-center md:justify-between reveal">
+      <p class="font-body text-white/40 text-sm">
+        Fasilitas pendukung pembelajaran yang tersedia
+      </p>
+      <div class="flex flex-wrap gap-4">
+        {['Nusa Sport Center', 'Ruang Praktik Modern', 'Asrama & Pondok Pesantren', 'Laboratorium Komputer', 'Bank Mini'].map((f) => (
+          <span class="font-mono text-xs text-white/40 tracking-wide border border-white/15 px-3 py-1.5 rounded-full">
+            {f}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
